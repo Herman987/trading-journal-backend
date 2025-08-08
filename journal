@@ -1,0 +1,30 @@
+# Trading Journal Backend (mode test ouvert)
+
+## Description
+Backend simple pour recevoir trades depuis MetaTrader 5 et signaux depuis TradingView.
+Mode test ouvert (pas d'auth). Utilise PostgreSQL.
+
+## Déploiement rapide (Render)
+1. Crée un compte sur https://render.com
+2. Crée un nouveau **Web Service** → connecte ton repo GitHub
+3. Build & Start:
+   - Start command: `node server.js`
+4. Crée une base PostgreSQL sur Render (New -> PostgreSQL) et copie la DATABASE_URL fournie
+5. Dans ton service web Render → Settings -> Environment -> ajoute `DATABASE_URL` avec la valeur fournie
+6. Deploy. Ton service sera accessible via une URL du type `https://<ton-service>.onrender.com`
+
+## MT5
+1. Copier `mt5_ea/FocusPipsBridge.mq5` dans `MQL5/Experts/`
+2. Ouvrir MetaEditor, compiler.
+3. Dans MT5: Tools -> Options -> Expert Advisors -> cocher "Allow WebRequest for listed URL" et ajouter ton domaine `https://<ton-service>.onrender.com`
+4. Glisser l'EA sur un graphique et mettre `backend_url` à `https://<ton-service>.onrender.com/api/webhook/mt5`
+
+## TradingView
+- Dans l'alerte, mettre Webhook URL: `https://<ton-service>.onrender.com/api/webhook/tradingview`
+- Copier/Coller l'exemple JSON de `examples/tradingview_alert_example.json`
+
+## Endpoints
+- POST /api/webhook/mt5
+- POST /api/webhook/tradingview
+- GET /api/trades
+- GET /api/stats
